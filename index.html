@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WIREFRAME｜シャドミー LP兼HP</title>
+<style>
+/* lp-builder 共通ワイヤーフレームCSS — モノクロ厳守。色・装飾は一切入れない。 */
+:root{
+  --ink:#1a1a1a; --mid:#666; --line:#bdbdbd; --box:#e8e8e8; --boxalt:#f4f4f4;
+  --note:#8a8a8a; --maxw:760px; /* SP幅基準。PC幅は body[data-view=pc] で拡張 */
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;
+  color:var(--ink); background:#fff; line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+.lp{max-width:var(--maxw);margin:0 auto;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+body[data-view=pc] .lp{max-width:1080px}
+
+/* ワイヤー全体のヘッダー（デザイナーへの明示） */
+.wf-banner{
+  background:var(--ink);color:#fff;text-align:center;
+  font-size:12px;letter-spacing:.05em;padding:8px 12px;
+}
+
+/* セクション */
+.sec{padding:40px 28px;border-bottom:1px dashed var(--line);position:relative}
+.sec__tag{ /* セクション番号・名 */
+  position:absolute;top:8px;left:8px;font-size:10px;color:var(--note);
+  border:1px solid var(--line);padding:1px 6px;border-radius:2px;letter-spacing:.04em;
+}
+.sec__note{ /* デザイナー向け意図注釈 */
+  margin-top:16px;font-size:11px;color:var(--note);
+  border-left:2px solid var(--line);padding:6px 10px;background:var(--boxalt);
+}
+.sec__note b{color:var(--mid);font-weight:600}
+
+/* 見出し・テキストのプレースホルダー的見せ方 */
+h1,h2,h3{line-height:1.35;font-weight:700}
+h1{font-size:26px;margin-bottom:12px}
+h2{font-size:21px;margin-bottom:10px}
+h3{font-size:16px;margin-bottom:6px}
+p{font-size:14px;color:#333;margin-bottom:8px}
+.eyebrow{font-size:12px;color:var(--mid);letter-spacing:.08em;margin-bottom:8px}
+
+/* 画像・ロゴのプレースホルダー枠 */
+.ph{
+  background:var(--box);border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--note);font-size:12px;text-align:center;border-radius:3px;
+}
+.ph--img{aspect-ratio:16/9}
+.ph--sq{aspect-ratio:1/1}
+.ph--logo{height:36px;width:140px}
+.ph--avatar{width:48px;height:48px;border-radius:50%}
+
+/* ボタン（CTA）— モノクロのまま導線だけ示す */
+.btn{
+  display:inline-block;border:2px solid var(--ink);border-radius:6px;
+  padding:14px 28px;font-size:15px;font-weight:700;text-align:center;
+}
+.btn--block{display:block;width:100%}
+.cta-note{font-size:11px;color:var(--note);margin-top:6px;text-align:center}
+
+/* 汎用レイアウト */
+.grid{display:grid;gap:16px}
+.grid-2{grid-template-columns:1fr 1fr}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:600px){.grid-2,.grid-3{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);border-radius:4px;padding:16px;background:#fff}
+.metric{font-size:30px;font-weight:800}
+.metric small{font-size:13px;font-weight:500;color:var(--mid)}
+ul.list{list-style:none}
+ul.list li{padding-left:20px;position:relative;font-size:14px;margin-bottom:8px}
+ul.list li::before{content:"✓";position:absolute;left:0;color:var(--mid)}
+.faq-q{font-weight:700;font-size:14px;border-top:1px solid var(--line);padding:14px 0 6px}
+.faq-a{font-size:13px;color:#444;padding-bottom:10px}
+
+</style>
+<style>
+/* このワイヤー固有の最小限の補助（モノクロ厳守） */
+img{filter:grayscale(1)}
+a.btn{color:var(--ink);text-decoration:none}
+.photo{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:3px}
+.photo--h{aspect-ratio:16/9;object-fit:cover}
+.photo--sq{aspect-ratio:1/1;object-fit:cover}
+.avatar{width:56px;height:56px;border-radius:50%;object-fit:cover;border:1px solid var(--line)}
+.nav{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--mid);align-items:center}
+.nav a{color:var(--mid);text-decoration:none}
+.header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.logo{height:26px;width:auto;border:0}
+.badges{display:flex;flex-direction:column;gap:6px;margin:14px 0}
+.badge{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:12px;color:var(--mid);width:fit-content;background:var(--boxalt)}
+.slot{border:1px dashed var(--line);background:var(--boxalt);color:var(--note);font-size:12px;padding:10px 12px;border-radius:3px;margin:10px 0}
+.step{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:start;border:1px solid var(--line);border-radius:4px;padding:14px;margin-bottom:12px;background:#fff}
+.step img{width:96px;height:96px;object-fit:cover;border-radius:3px}
+.step h3{font-size:14px;margin-bottom:4px}
+.step p{font-size:13px;margin-bottom:0}
+.coaches{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.voice-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.voice-meta{font-size:12px;color:var(--mid)}
+.pricebox{border:2px solid var(--ink);border-radius:6px;padding:20px;text-align:center;margin:14px 0}
+.price{font-size:28px;font-weight:800}
+.fixed-cta{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 20px;text-align:center}
+body[data-view=pc] .badges{flex-direction:row}
+body[data-view=pc] .fv-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:center}
+.mat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+</style>
+</head>
+<body>
+<div class="lp">
+<div class="wf-banner">WIREFRAME｜構成・導線定義用。デザインは別途</div>
+
+<!-- ヘッダー -->
+<div class="header">
+  <img class="logo" src="assets/logo_gray.png" alt="Shadme（シャドミー）">
+  <div class="nav">
+    <a href="#why">シャドーイングとは</a><span>／</span>
+    <a href="#steps">5ステップ</a><span>／</span>
+    <a href="#feature">シャドミーの特長</a><span>／</span>
+    <a href="#voice">学習者の声</a><span>／</span>
+    <a href="#price">料金</a><span>／</span>
+    <a href="#faq">よくある質問</a>
+    <a class="btn" style="padding:8px 14px;font-size:12px" href="#start">1週間無料で体験する</a>
+  </div>
+</div>
+
+<!-- 01 ファーストビュー -->
+<div class="sec">
+  <div class="fv-grid">
+    <div>
+      <h1>はじめてのシャドーイングは、シャドミー。</h1>
+      <p>5つのステップと、人の添削。<br>英語が聞き取れる耳を、正しい順番でつくるシャドーイングアプリです。</p>
+      <div class="badges">
+        <span class="badge">はじめての人のための5ステップ設計</span>
+        <span class="badge">提出した音声は、人が聞いて添削</span>
+        <span class="badge">英語コーチングの現場で磨かれたメソッド</span>
+      </div>
+      <div class="slot">【実績3点の帯: イングリード由来で出せる数字を確定後に掲載。n数と調査時期の注記付き】</div>
+      <a class="btn btn--block" href="#start">1週間無料で体験する</a>
+      <p class="cta-note">※お申し込みにはお支払い方法のご登録が必要です。無料期間中に解約された場合、料金はかかりません。</p>
+    </div>
+    <img class="photo photo--h" src="assets/photo10.jpg" alt="">
+  </div>
+</div>
+
+<!-- 01b 変化後の姿 -->
+<div class="sec">
+  <h2>聞き取れると、英語はこんなに変わる</h2>
+  <div class="grid grid-2">
+    <img class="photo photo--h" src="assets/photo12.jpg" alt="">
+    <div>
+      <p>相手の言葉が、一度で入ってくる。「もう一回言ってもらえますか」と頼まなくていい。聞き取りに必死にならないから、返す言葉を考える余裕が生まれる。映画やドラマのセリフが、字幕より先に耳に届く。</p>
+      <p>シャドミーがつくるのは、この「聞こえる」の土台です。</p>
+    </div>
+  </div>
+</div>
+
+<!-- 02 問題提起 -->
+<div class="sec">
+  <h2>シャドーイング、自己流のままになっていませんか</h2>
+  <div class="grid grid-2">
+    <div>
+      <p>リスニングに効くと聞いて、やってみた。けれど「これで合っているのか分からない」「口は動いた気がするけれど、聞き取れるようになった実感がない」。そのまま、いつの間にかやめてしまった。</p>
+      <p>シャドーイングでよくあるつまずきです。原因は、才能でも努力不足でもありません。順番を飛ばして、いきなり音声を追いかけてしまうこと。そして、正しくできているかを確認しないまま繰り返してしまうこと。この2つです。</p>
+    </div>
+    <img class="photo photo--h" src="assets/photo28.jpg" alt="">
+  </div>
+</div>
+
+<!-- 03 なぜシャドーイングか -->
+<div class="sec" id="why">
+  <h2>それでも、聞き取れる耳への近道はシャドーイングです</h2>
+  <p>英語が聞き取れないのは、耳が悪いからではありません。ネイティブの英語では、音がつながり（リンキング）、消え（リダクション）、知っている単語が知らない音に変わります。この「音の変化」を、知識ではなく体で覚える。それがシャドーイングです。</p>
+  <p>もともと通訳者のトレーニングとして使われてきた学習法で、第二言語習得の研究でもリスニング力への効果が報告されています。だからこそ、正しくやれば伸びるし、間違ったやり方では伸びません。</p>
+</div>
+
+<!-- 04 伸びる人と伸びない人の差 -->
+<div class="sec">
+  <h2>差がつくのは「順番」と「フィードバック」です</h2>
+  <p>聞く。理解する。読む。合わせる。追いかける。シャドーイングは、この順番で段階を踏んだときにいちばん効果を発揮します。いきなり音声を追いかけても、脳の処理が追いつかず、ただの音まねになってしまいます。</p>
+  <p>もうひとつ大事なのが、自分では気づけない「言えていない音」を指摘してもらうこと。発話の癖は自分の耳には聞こえません。正しい順番と、人からのフィードバック。シャドミーはこの2つを、アプリの設計そのものに組み込みました。</p>
+</div>
+
+<!-- 05 5ステップシャドーイング -->
+<div class="sec" id="steps">
+  <h2>迷わずできる、5ステップシャドーイング</h2>
+  <p>シャドミーの課題は、すべて5つのステップで進みます。画面の案内に沿って進めるだけで、はじめてでも正しいシャドーイングを身につけられるように設計しています。</p>
+  <div class="step"><img src="assets/photo12.jpg" alt=""><div><h3>STEP 1 リスニング</h3><p>英文を見ずに、音声を最大3回聞きます。すべて理解できなくて大丈夫。いま自分がどれだけ聞き取れるかを知ることが出発点です。</p></div></div>
+  <div class="step"><img src="assets/photo27.jpg" alt=""><div><h3>STEP 2 内容理解・音の変化の確認</h3><p>英文と日本語訳を読んで内容を理解したら、英文を見ながらもう一度音声を聞きます。音がつながっている箇所、消えている箇所。「聞き取れなかった理由」をここで確認します。</p></div></div>
+  <div class="step"><img src="assets/photo02.jpg" alt=""><div><h3>STEP 3 音読</h3><p>確認した音の変化を再現するつもりで、声に出して読みます。慣れてきたら、意味を思い浮かべながら読むとさらに効果的です。</p></div></div>
+  <div class="step"><img src="assets/photo16.jpg" alt=""><div><h3>STEP 4 シンクロリーディング</h3><p>英文を見ながら、音声とぴったり同時に声を合わせて読みます。ネイティブのスピードとリズムに口を慣らしていきます。</p></div></div>
+  <div class="step"><img src="assets/photo03.jpg" alt=""><div><h3>STEP 5 シャドーイング</h3><p>英文を見ずに、音声の少し後を追いかけて発話します。うまくいかなければ、英文に戻っても、速度を落としても構いません。最後に録音して提出したら、この課題は完了です。</p></div></div>
+  <p>同じ課題に、2日かけて取り組みます。1日目はステップ1から5まで。2日目はステップ3から。この反復が、聞き取れる耳の定着を後押しします。</p>
+  <p>各ステップには実演動画つき。「この画面で、こうやる」が見えるので、途中で迷いません。</p>
+  <div class="ph ph--img">実演動画（ステップ別・撮影済み素材）</div>
+  <div style="margin-top:16px"><a class="btn btn--block" href="#start">1週間無料で体験する</a></div>
+</div>
+
+<!-- 06 人の添削 -->
+<div class="sec" id="feature">
+  <h2>あなたの声を、人が聞いて添削します</h2>
+  <p>ステップ5で提出した録音は、人が聞きます。言えていない音、ごまかしている音を具体的に指摘し、次の課題で何を意識すべきかをお返しします。</p>
+  <p>添削するのは、【添削体制が確定したら記載】。顔の見える相手から、あなたの英語へのひとことが返ってきます。</p>
+  <img class="photo photo--h" src="assets/photo23.jpg" alt="">
+  <div class="coaches">
+    <img class="avatar" src="assets/photo20.jpg" alt="">
+    <img class="avatar" src="assets/photo21.jpg" alt="">
+    <img class="avatar" src="assets/photo04.jpg" alt="">
+    <img class="avatar" src="assets/photo22.jpg" alt="">
+    <img class="avatar" src="assets/photo19.jpg" alt="">
+    <span class="voice-meta" style="align-self:center">（添削するコーチの顔写真を多めに掲載【体制・掲載可否の確定後】）</span>
+  </div>
+  <p>発話の癖は一人ひとり違います。人の耳で、一人ひとり違う細かな癖まで拾い、その人に必要な指摘を返します。「合っているか分からないまま繰り返す」時間が、シャドミーにはありません。</p>
+  <p>最初の添削で、まず自分の癖が見えます。伸びる実感は、そこから始まります。</p>
+  <div class="ph ph--img">添削返却画面のイメージ【画面確定後】</div>
+</div>
+
+<!-- 06b 教材 -->
+<div class="sec">
+  <h2>教材は、はじめての人がつまずかないように</h2>
+  <div class="grid grid-2">
+    <div>
+      <p>【教材数・レベル帯・ジャンルが確定したら記載】。レベルに合わせて選べるオリジナル教材で、短い課題から始められます。速すぎてついていけない、難しすぎて心が折れる、で止まらないように、【最も易しいレベル帯の説明】から用意しています。</p>
+    </div>
+    <div class="mat-grid">
+      <div class="ph ph--sq">教材サムネ</div>
+      <div class="ph ph--sq">教材サムネ</div>
+      <div class="ph ph--sq">教材サムネ</div>
+      <div class="ph ph--sq">教材サムネ</div>
+      <div class="ph ph--sq">教材サムネ</div>
+      <div class="ph ph--sq">教材サムネ</div>
+    </div>
+  </div>
+</div>
+
+<!-- 07 はじめてなら、なぜシャドミーなのか -->
+<div class="sec">
+  <h2>はじめてなら、なぜシャドミーなのか</h2>
+  <p>アプリで英語をがんばったことがある人から、よく聞く声があります。「スコアは出るけれど、どこをどう直せばいいのか分からない」「判定に一喜一憂して、だんだん開かなくなった」「聞いて真似するだけの毎日に、手応えがなくなった」。</p>
+  <p>続かなかったのは、意志が弱いからではありません。多くの場合、ひとりだったからです。</p>
+  <p>シャドミーは、ここに答えを用意しました。点数ではなく、次に直す一点を、人が言葉で返す。順番はアプリが5ステップで案内するから、迷わない。そして、あなたの提出を待っている人がいる。だから、続きます。</p>
+  <div class="grid grid-2">
+    <img class="photo photo--h" src="assets/photo26.jpg" alt="">
+    <img class="photo photo--h" src="assets/photo07.jpg" alt="">
+  </div>
+  <p style="margin-top:10px">難しければ音声の速度を落とせます。やり方に迷ったら実演動画があります。自分に合ったレベルの課題から、少しずつ。はじめての人が続けられる理由を、この設計に全部入れました。</p>
+</div>
+
+<!-- 08 こんな人のためのアプリです -->
+<div class="sec">
+  <h2>こんな人のためのアプリです</h2>
+  <ul class="list">
+    <li>シャドーイングをこれから始める</li>
+    <li>一度やってみたけれど、挫折した</li>
+    <li>自己流で続けてきたが、効果を実感できていない</li>
+    <li>最初から正しいやり方で身につけたい</li>
+  </ul>
+  <p>シャドーイング経験が長く、より負荷の高いトレーニングを求める方には、経験者向けのサービスも選択肢になります。シャドミーは、はじめての人がいちばん伸びるように設計されたアプリです。</p>
+</div>
+
+<!-- 09 学習者の声 -->
+<div class="sec" id="voice">
+  <h2>5ステップシャドーイングで変わった、イングリード受講生の声</h2>
+  <p>このメソッドは、オンライン英語コーチングのイングリードで、受講生のリスニング力を伸ばしてきたものと同じ5ステップシャドーイングです。</p>
+  <div class="grid grid-3">
+    <div class="card"><div class="voice-head"><img class="avatar" src="assets/voice_shunmegumi.jpg" alt=""><span class="voice-meta">Shun＆Megumiさん夫妻<br>医師・アメリカ移住準備</span></div><p>「現地のスピードの速い会話でも、聞き取れる単語やフレーズの量が受講前とは全然違います。これは毎日のシャドーイングを積み重ねた結果だなと思います」</p></div>
+    <div class="card"><div class="voice-head"><img class="avatar" src="assets/voice_yu.jpg" alt=""><span class="voice-meta">Yuさん<br>アメリカで看護師を目指す・育児と両立</span></div><p>「一番効果があったのはシャドーイングですね。普段からやっているシャドーイングのおかげで、聞き取りにくい言葉にも慣れて、患者さんの言っていることを正確に理解できるようになりました」</p></div>
+    <div class="card"><div class="voice-head"><div class="ph ph--avatar">写真なし</div><span class="voice-meta">ナオトさん<br>外資系製薬／Versant 31→55</span></div><p>「実際に最も手応えを感じたのはシャドーイングでした。オンライン面談で相手の英語が徐々に聞こえるようになり、そこが一番うれしかったです」</p></div>
+    <div class="card"><div class="voice-head"><img class="avatar" src="assets/voice_hiro.jpg" alt=""><span class="voice-meta">Hiroさん<br>44歳・電機メーカー</span></div><p>「一番きつかったのはシャドーイング。眠い目をこすりながら録音・提出する日もありました。ただ、しんどいほど英語力は伸びる！」</p></div>
+    <div class="card"><div class="voice-head"><img class="avatar" src="assets/voice_shin.jpg" alt=""><span class="voice-meta">Shinさん<br>元プロ野球審判</span></div><p>「朝のシャドーイングから始まり、与えられた課題をしつこく繰り返す。その一つ一つのプロセスにコーチが目を光らせてくれている安心感がありました」</p></div>
+  </div>
+  <p class="cta-note">※イングリードのコーチングプログラム受講生の声です。</p>
+</div>
+
+<!-- 10 開発元の信頼 -->
+<div class="sec">
+  <h2>英語コーチングの現場から生まれたアプリです</h2>
+  <p>シャドミーを開発したのは、オンライン英語コーチングNo.1（※）「イングリード」を運営する株式会社Morrow World。</p>
+  <p>5ステップシャドーイングは、イングリードのコーチングで受講生のリスニング力を伸ばしてきた実践メソッドです。【出せる実績数字を確定後に挿入】。その手順と添削のノウハウを、誰でも使えるかたちにしたのがシャドミーです。</p>
+  <p>聞き取れる耳は、英会話の土台です。まずシャドーイングから始めることが、話せる英語への最初の一歩になります。</p>
+  <p class="cta-note">※【No.1クレジット正式文言（日本マーケティングリサーチ機構調べ・調査概要・ロゴ年度2026）を規定どおり挿入】</p>
+  <div style="margin-top:12px"><a class="btn btn--block" href="#start">1週間無料で体験する</a></div>
+</div>
+
+<!-- 11 料金 -->
+<div class="sec" id="price">
+  <h2>料金プラン</h2>
+  <div class="pricebox">
+    <p>シャドミー 【プラン名】</p>
+    <div class="price">月額【◯◯,◯◯◯】円<small>（税込）</small></div>
+    <p style="margin-top:8px">含まれるもの: 5ステップ課題（すべてのレベル）／人による添削（【添削回数・返却目安が確定したら明記】）／ステップ別実演動画／【教材数・その他確定機能】</p>
+    <a class="btn btn--block" href="#start" style="margin-top:10px">1週間無料で体験する</a>
+    <p class="cta-note">※お支払い方法のご登録が必要です。無料期間中に解約された場合、料金はかかりません。無料期間終了後は月額プランに自動的に移行します。</p>
+  </div>
+</div>
+
+<!-- 12 はじめかた -->
+<div class="sec" id="start">
+  <h2>はじめかたはかんたんです</h2>
+  <div class="grid grid-3">
+    <div class="card"><div class="metric">1</div><p>このページから無料体験に申し込む</p></div>
+    <div class="card"><div class="metric">2</div><p>アプリをダウンロードする</p></div>
+    <div class="card"><div class="metric">3</div><p>今日の課題を、ステップ1から始める</p></div>
+  </div>
+  <div class="ph" style="height:180px;margin-top:16px">申込フォーム埋め込み【項目確定後挿入。名前・メールなど最小構成】</div>
+</div>
+
+<!-- 13 よくある質問 -->
+<div class="sec" id="faq">
+  <h2>よくある質問</h2>
+  <div class="faq-q">Q. 英語に自信がなくても使えますか？</div>
+  <div class="faq-a">A. はい。シャドミーははじめての方のために設計されています。課題は自分のレベルに合わせて選べて、各ステップに実演動画がついているので、やり方に迷いにくいつくりになっています。</div>
+  <div class="faq-q">Q. シャドーイングをやったことがありませんが大丈夫ですか？</div>
+  <div class="faq-a">A. 大丈夫です。5つのステップが「聞く」から順番に案内するので、はじめての方こそ正しいフォームで身につけられます。</div>
+  <div class="faq-q">Q. 添削はAIですか？</div>
+  <div class="faq-a">A. いいえ、人が聞いて添削します。提出いただいた録音を人の耳で確認し、あなたの発話の癖に合わせた指摘をお返しします。</div>
+  <div class="faq-q">Q. 1日どれくらい学習すればいいですか？</div>
+  <div class="faq-a">A. 同じ課題に2日かけて取り組む設計です。1日目はステップ1から5まで、2日目はステップ3から。すきま時間で無理なく続けられる分量です。【1課題の目安分数が確定したら追記】</div>
+  <div class="faq-q">Q. 効果はいつ頃から実感できますか？</div>
+  <div class="faq-a">A. まず最初の添削で、自分が「言えていない音」に気づくところから始まります。そこを意識して課題を重ねるうちに、聞き取れる音が少しずつ増えていきます。ペースには個人差があります。</div>
+  <div class="faq-q">Q. 無料体験はどんな仕組みですか？</div>
+  <div class="faq-a">A. お申し込みから1週間、すべての機能を無料でお使いいただけます。期間中に解約された場合、料金はかかりません。無料期間終了後は月額プランに自動的に移行し、課金が開始されます。</div>
+  <div class="faq-q">Q. どのくらいの英語レベルが必要ですか？</div>
+  <div class="faq-a">A. 【対応レベル・教材のレベル帯が確定したら記載】</div>
+  <div class="faq-q">Q. 提出した録音はどう扱われますか？</div>
+  <div class="faq-a">A. 添削のために添削者が確認します。【保存期間・利用範囲などプライバシーポリシー確定後に追記し、ポリシーへのリンクを設置】</div>
+  <div class="faq-q">Q. 対応している端末を教えてください</div>
+  <div class="faq-a">A. 【対応OS（iOS/Android）・動作環境が確定したら追記】</div>
+  <div class="faq-q">Q. 解約はいつでもできますか？</div>
+  <div class="faq-a">A. はい、いつでも解約できます。【解約方法・無料期間中の解約期限・解約後いつまで使えるかが確定したら追記】</div>
+</div>
+
+<!-- 14 クロージング -->
+<div class="sec" style="text-align:center">
+  <h2>はじめてのシャドーイングは、シャドミー。</h2>
+  <p>正しい5ステップと人の添削で、聞き取れる耳を。</p>
+  <a class="btn btn--block" href="#start">1週間無料で体験する</a>
+</div>
+
+<!-- 15 フッター -->
+<div class="sec" style="border-bottom:none">
+  <img class="logo" src="assets/logo_gray.png" alt="Shadme（シャドミー）">
+  <p class="cta-note" style="text-align:left;margin-top:10px">運営会社: 株式会社Morrow World ／ イングリード公式サイト ／ 利用規約 ／ プライバシーポリシー ／ 特定商取引法に基づく表記 ／ お問い合わせ</p>
+</div>
+
+</div>
+</body>
+</html>
